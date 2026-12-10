@@ -1,0 +1,15 @@
+services:
+  qr-reader:
+    build: .
+    container_name: qr-reader
+    restart: unless-stopped
+    expose:
+      - "8000"
+    networks:
+      - external_proxy
+    environment:
+      TZ: America/Sao_Paulo
+
+networks:
+  external_proxy:
+    external: true
